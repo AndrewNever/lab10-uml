@@ -1,0 +1,131 @@
+{
+  "name": "Демонстрационный университет",
+  "faculties": [
+    {
+      "id": "CS",
+      "name": "Факультет компьютерных наук",
+      "dean": 1001,
+      "institutes": [
+        {
+          "id": "IS",
+          "name": "Кафедра информационных систем",
+          "address": "Учебная ул., 1"
+        },
+        {
+          "id": "SE",
+          "name": "Кафедра программной инженерии",
+          "address": "Учебная ул., 2"
+        }
+      ]
+    },
+    {
+      "id": "MATH",
+      "name": "Математический факультет",
+      "dean": 1004,
+      "institutes": [
+        {
+          "id": "AM",
+          "name": "Кафедра прикладной математики",
+          "address": "Учебная ул., 3"
+        }
+      ]
+    }
+  ],
+  "employees": [
+    {
+      "ssn": 1001,
+      "name": "Ольга Соколова",
+      "email": "sokolova@example.org",
+      "kind": "administrative"
+    },
+    {
+      "ssn": 1002,
+      "name": "Ирина Белова",
+      "email": "belova@example.org",
+      "kind": "lecturer",
+      "field_of_study": "Проектирование ИС",
+      "institutes": [
+        "IS",
+        "SE"
+      ]
+    },
+    {
+      "ssn": 1003,
+      "name": "Максим Орлов",
+      "email": "orlov@example.org",
+      "kind": "research",
+      "field_of_study": "Анализ данных",
+      "institutes": [
+        "IS"
+      ]
+    },
+    {
+      "ssn": 1004,
+      "name": "Никита Волков",
+      "email": "volkov@example.org",
+      "kind": "lecturer",
+      "field_of_study": "Оптимизация",
+      "institutes": [
+        "AM"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "P-01",
+      "name": "Учебная аналитика",
+      "start": "2026-09-01",
+      "end": "2027-01-31"
+    },
+    {
+      "id": "P-02",
+      "name": "Модели расписаний",
+      "start": "2026-10-01",
+      "end": "2027-03-31"
+    }
+  ],
+  "participations": [
+    {
+      "researcher": 1002,
+      "project": "P-01",
+      "hours": 36
+    },
+    {
+      "researcher": 1004,
+      "project": "P-02",
+      "hours": 24
+    },
+    {
+      "researcher": 1003,
+      "project": "P-01",
+      "hours": 18
+    }
+  ],
+  "courses": [
+    {
+      "id": 201,
+      "name": "Проектирование ИС",
+      "weekly_duration": 4.0,
+      "lecturers": [
+        1002
+      ]
+    },
+    {
+      "id": 202,
+      "name": "Методы оптимизации",
+      "weekly_duration": 3.5,
+      "lecturers": [
+        1004
+      ]
+    },
+    {
+      "id": 203,
+      "name": "Математические модели ИС",
+      "weekly_duration": 2.0,
+      "lecturers": [
+        1002,
+        1004
+      ]
+    }
+  ]
+}

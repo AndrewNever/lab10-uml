@@ -1,0 +1,109 @@
+@startuml
+!include theme.iuml
+!pragma layout smetana
+title Университетская ИС — диаграмма классов по Python-коду
+hide circle
+skinparam classAttributeIconSize 0
+
+class UniversityCLI {
+  +store: JsonUniversityStore
+  +__init__(): None
+  +show(source: Path, section: str): None
+  -_structure(system: UniversitySystem): None
+  -_staff(system: UniversitySystem): None
+  -_projects(system: UniversitySystem): None
+  -_courses(system: UniversitySystem): None
+  +assign(source: Path, ssn: int, project_id: str, hours: int, output: Path): None
+}
+abstract class Employee {
+  +ssn: int
+  +name: str
+  +email: str
+  +kind: str {readOnly}
+}
+class AdministrativeEmployee {
+  +kind: str {readOnly}
+}
+class ResearchAssociate {
+  +field_of_study: str
+  +institutes: tuple[Institute, ...]
+  +kind: str {readOnly}
+}
+class Lecturer {
+  +kind: str {readOnly}
+}
+class Institute {
+  +id: str
+  +name: str
+  +address: str
+}
+class Faculty {
+  +id: str
+  +name: str
+  +dean: Employee
+  +institutes: tuple[Institute, ...]
+}
+class Project {
+  +id: str
+  +name: str
+  +start: date
+  +end: date
+}
+class Participation {
+  +researcher: ResearchAssociate
+  +project: Project
+  +hours: int
+}
+class Course {
+  +id: int
+  +name: str
+  +weekly_duration: float
+  +lecturers: tuple[Lecturer, ...]
+}
+class University {
+  +name: str
+  +faculties: tuple[Faculty, ...]
+  +employees: tuple[Employee, ...]
+  +projects: tuple[Project, ...]
+  +participations: tuple[Participation, ...]
+  +courses: tuple[Course, ...]
+}
+class JsonUniversityStore {
+  +load(path: Path): University
+  -_decode(data: dict): University
+  -_institutes(row: dict): tuple[Institute, ...]
+  -_employee(row: dict, institutes: dict[str, Institute]): Employee
+  -_project(row: dict): Project
+  -_course(row: dict, lecturers: dict[int, Lecturer]): Course
+  +save(university: University, path: Path): None
+  -_encode(university: University): dict
+}
+class UniversitySystem {
+  +university: University
+  +__init__(university: University): None
+  +list_faculties(): tuple[Faculty, ...]
+  +list_employees(): tuple[Employee, ...]
+  +count_employees(): int
+  +list_projects(): tuple[Project, ...]
+  +project_participants(project: Project): tuple[Participation, ...]
+  +list_courses(): tuple[Course, ...]
+  +add_participation(ssn: int, project_id: str, hours: int): University
+}
+
+UniversityCLI "0..*" --> "1" JsonUniversityStore : store
+Employee <|-- AdministrativeEmployee
+Employee <|-- ResearchAssociate
+ResearchAssociate "1..*" --o "1..*" Institute : institutes
+ResearchAssociate <|-- Lecturer
+Faculty "0..1" --> "1" Employee : dean
+Faculty "1" *-- "1..*" Institute : institutes
+Participation "0..*" --> "1" ResearchAssociate : researcher
+Participation "1..*" --> "1" Project : project
+Course "1..*" --> "1..*" Lecturer : lecturers
+University "1" *-- "1..*" Faculty : faculties
+University "1" o-- "1..*" Employee : employees
+University "1" *-- "0..*" Project : projects
+University "1" *-- "0..*" Participation : participations
+University "1" *-- "0..*" Course : courses
+UniversitySystem "0..*" --> "1" University : university
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+!include theme.iuml
+title UC-05 — добавление участия в проекте
+hide footbox
+actor "Оператор" as Operator
+boundary "cli : UniversityCLI" as CLI
+participant "store : JsonUniversityStore" as Store
+
+Operator -> CLI : assign(source, ssn, project_id, hours, output)
+activate CLI
+CLI -> Store : load(source)
+activate Store
+alt Ошибка чтения или проверки входных данных
+  Store --> CLI : OSError / ValueError
+  CLI --> Operator : сообщение об ошибке, код 2
+else Данные корректны
+  Store --> CLI : university
+  deactivate Store
+  create participant "system : UniversitySystem" as System
+  CLI -> System : ~_~_init~_~_(university)
+  CLI -> System : add_participation(ssn, project_id, hours)
+  activate System
+  alt Нет подходящего сотрудника или проекта, часы ≤ 0 либо участие уже записано
+    System --> CLI : ValueError
+    CLI --> Operator : сообщение об ошибке, код 2
+  else Участие разрешено
+    System --> CLI : updated : University
+    deactivate System
+    CLI -> Store : save(updated, output)
+    activate Store
+    alt Ошибка записи
+      Store --> CLI : OSError
+      CLI --> Operator : сообщение об ошибке, код 2
+    else Данные сохранены
+      Store --> CLI : None
+      CLI --> Operator : сообщение об успехе, код 0
+    end
+    deactivate Store
+  end
+end
+deactivate CLI
+@enduml

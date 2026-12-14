@@ -1,0 +1,19 @@
+skinparam defaultFontName Segoe UI
+skinparam defaultFontSize 14
+skinparam BackgroundColor #FFFFFF
+skinparam ArrowColor #374E63
+skinparam Shadowing false
+skinparam RoundCorner 12
+skinparam TitleFontColor #17324B
+skinparam TitleFontSize 20
+skinparam ClassBackgroundColor #F0F6FA
+skinparam ClassBorderColor #46657C
+skinparam ClassFontColor #17324B
+skinparam ActorBorderColor #365873
+skinparam UsecaseBackgroundColor #EEF6FA
+skinparam UsecaseBorderColor #46657C
+skinparam SequenceLifeLineBorderColor #7890A0
+skinparam ParticipantBackgroundColor #EEF6FA
+skinparam ParticipantBorderColor #46657C
+skinparam ActivityBackgroundColor #EEF6FA
+skinparam ActivityBorderColor #46657C

@@ -1,0 +1,72 @@
+@startuml
+!include theme.iuml
+!pragma layout smetana
+title Университетская ИС — проектная диаграмма классов
+hide circle
+skinparam classAttributeIconSize 0
+
+abstract class Employee {
+  +ssn: int
+  +name: str
+  +email: str
+}
+class AdministrativeEmployee <<administrative>> {
+}
+class ResearchAssociate <<research>> {
+  +field_of_study: str
+  +institutes: tuple[Institute, ...]
+}
+class Lecturer <<lecturer>> {
+}
+class Institute {
+  +id: str
+  +name: str
+  +address: str
+}
+class Faculty {
+  +id: str
+  +name: str
+  +dean: Employee
+  +institutes: tuple[Institute, ...]
+}
+class Project {
+  +id: str
+  +name: str
+  +start: date
+  +end: date
+}
+class Participation {
+  +researcher: ResearchAssociate
+  +project: Project
+  +hours: int
+}
+class Course {
+  +id: int
+  +name: str
+  +weekly_duration: float
+  +lecturers: tuple[Lecturer, ...]
+}
+class University {
+  +name: str
+  +faculties: tuple[Faculty, ...]
+  +employees: tuple[Employee, ...]
+  +projects: tuple[Project, ...]
+  +participations: tuple[Participation, ...]
+  +courses: tuple[Course, ...]
+}
+
+Employee <|-- AdministrativeEmployee
+Employee <|-- ResearchAssociate
+ResearchAssociate <|-- Lecturer
+University "1" *-- "1..*" Faculty : faculties
+University "1" o-- "1..*" Employee : employees
+University "1" *-- "0..*" Project : projects
+University "1" *-- "0..*" Participation : participations
+University "1" *-- "0..*" Course : courses
+Faculty "1" *-- "1..*" Institute : institutes
+Faculty "0..1" --> "1" Employee : dean
+ResearchAssociate "1..*" --o "1..*" Institute : institutes
+Participation "0..*" --> "1" ResearchAssociate : researcher
+Participation "1..*" --> "1" Project : project
+Course "1..*" --> "1..*" Lecturer : lecturers
+@enduml

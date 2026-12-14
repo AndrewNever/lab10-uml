@@ -1,0 +1,22 @@
+@startuml
+!include theme.iuml
+!pragma layout smetana
+title Варианты использования
+left to right direction
+
+actor "Оператор" as Operator
+rectangle "Университетская информационная система" {
+  usecase "UC-01\nПросмотреть факультеты и кафедры" as Structure
+  usecase "UC-02\nПросмотреть сотрудников\nи их численность" as Staff
+  usecase "UC-03\nПросмотреть проекты\nи часы участия" as Projects
+  usecase "UC-04\nПросмотреть учебные курсы" as Courses
+  usecase "UC-05\nДобавить участие\nв проекте" as Assign
+  usecase "Сохранить данные" as Save
+}
+Operator -- Structure
+Operator -- Staff
+Operator -- Projects
+Operator -- Courses
+Operator -- Assign
+Assign .> Save : <<include>>
+@enduml
